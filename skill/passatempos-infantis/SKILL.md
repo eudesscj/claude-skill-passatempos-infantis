@@ -39,7 +39,7 @@ A cruzadinha é de **grade cheia**, como a do Coquetel: não tem casa vazia, as 
 | 4 Difícil | 6º ano (11–12) | 13 × 10 | 9 | 50 |
 | 5 Desafio | 7º ano+ (12+) | 13 × 10 | 10 | 50 |
 
-As palavras vêm do dicionário `palavras_cruzadinha.tsv`, documento do projeto: cerca de 4.650 palavras com nível de 1 a 5, tiradas do LexPorBR Infantil (licença CC BY-NC-SA 4.0) e revisadas à mão. O gerador prefere as palavras do nível pedido e usa as de até dois níveis acima só para fechar a grade. As de 2 letras são de dois tipos: palavras de verdade que têm dica que ensina algo (AR, PÉ, PÓ, NÓ, FÉ, RÃ, PÁ, LÃ, UM, EU, TU, OI, IR e as notas DÓ, RÉ, MI, SI) e pares de letras com dica de vogais, consoantes ou sílaba, no máximo seis por grade. Interjeições (ORA, OBA, ALÔ) e palavras que não dá para definir (TÃO, ISSO, ESTE) ficam de fora.
+As palavras vêm do dicionário `palavras_cruzadinha.tsv`, baixado do GitHub da skill (cópia também nos documentos do projeto): cerca de 4.650 palavras com nível de 1 a 5, tiradas do LexPorBR Infantil (licença CC BY-NC-SA 4.0) e revisadas à mão. O gerador prefere as palavras do nível pedido e usa as de até dois níveis acima só para fechar a grade. As de 2 letras são de dois tipos: palavras de verdade que têm dica que ensina algo (AR, PÉ, PÓ, NÓ, FÉ, RÃ, PÁ, LÃ, UM, EU, TU, OI, IR e as notas DÓ, RÉ, MI, SI) e pares de letras com dica de vogais, consoantes ou sílaba, no máximo seis por grade. Interjeições (ORA, OBA, ALÔ) e palavras que não dá para definir (TÃO, ISSO, ESTE) ficam de fora.
 
 A montagem tem duas etapas: o gerador escolhe as palavras; você escreve uma dica para cada palavra escolhida; o gerador desenha a folha.
 
@@ -217,7 +217,7 @@ As palavras e os temas usados ficam na memória persistente, no arquivo `/areas/
        "dicas": {
          "SAPO": {"tipo": "figura", "figura": "Frog"},
          "BAIXO": {"tipo": "texto", "texto": "OPOSTO DE ALTO"},
-         "ARO": {"tipo": "texto", "texto": "___ DA RODA"},
+         "RARO": {"tipo": "texto", "texto": "OPOSTO DE COMUM"},
          "EA": {"tipo": "texto", "texto": "VOGAIS DE PERA"}
        }
      },
