@@ -1,175 +1,172 @@
 {
  "cruzadinha": {
   "nivel": 2,
+  "titulo": "Cruzadinha",
   "grade": "grade-exemplo.json",
   "dicas": {
-   "PAPAGAIO": {
+   "GOL": {
     "tipo": "figura",
-    "figura": "Parrot"
+    "figura": "Goal net"
    },
-   "CASA": {
+   "SOL": {
     "tipo": "figura",
-    "figura": "House"
+    "figura": "Sun"
    },
-   "PERU": {
+   "UVA": {
     "tipo": "figura",
-    "figura": "Turkey"
+    "figura": "Grapes"
    },
-   "PAO": {
+   "URSO": {
     "tipo": "figura",
-    "figura": "Bread"
+    "figura": "Bear"
    },
-   "IMA": {
+   "DEZ": {
     "tipo": "figura",
-    "figura": "Magnet"
+    "figura": "Keycap 10"
    },
-   "CAUBOI": {
-    "tipo": "figura",
-    "figura": "Cowboy hat face"
-   },
-   "AO": {
+   "AL": {
     "tipo": "texto",
-    "texto": "VOGAIS DE SAPO"
+    "texto": "1ª SÍLABA DE ALTO"
+   },
+   "CL": {
+    "tipo": "texto",
+    "texto": "COLA SEM VOGAIS"
+   },
+   "CV": {
+    "tipo": "texto",
+    "texto": "COUVE SEM VOGAIS"
+   },
+   "ES": {
+    "tipo": "texto",
+    "texto": "1ª SÍLABA DE ESCOLA"
+   },
+   "RI": {
+    "tipo": "texto",
+    "texto": "1ª SÍLABA DE RISO"
+   },
+   "RM": {
+    "tipo": "texto",
+    "texto": "RAMO SEM VOGAIS"
    },
    "AR": {
     "tipo": "texto",
-    "texto": "O ___ QUE RESPIRO"
+    "texto": "O QUE A GENTE RESPIRA"
    },
-   "AS": {
+   "DO": {
     "tipo": "texto",
-    "texto": "___ MENINAS"
-   },
-   "DE": {
-    "tipo": "texto",
-    "texto": "BOLO ___ FUBÁ"
-   },
-   "EM": {
-    "tipo": "texto",
-    "texto": "___ CIMA"
+    "texto": "NOTA: ___, RÉ, MI"
    },
    "EU": {
     "tipo": "texto",
-    "texto": "___ E VOCÊ"
-   },
-   "MA": {
-    "tipo": "texto",
-    "texto": "OPOSTO DE BOA"
-   },
-   "MI": {
-    "tipo": "texto",
-    "texto": "NOTA: DÓ, RÉ, ___"
-   },
-   "OS": {
-    "tipo": "texto",
-    "texto": "___ MENINOS"
-   },
-   "RA": {
-    "tipo": "texto",
-    "texto": "PARENTE DO SAPO"
-   },
-   "SE": {
-    "tipo": "texto",
-    "texto": "___ CHOVER"
+    "texto": "QUEM FALA"
    },
    "TU": {
     "tipo": "texto",
     "texto": "O MESMO QUE VOCÊ"
    },
-   "ACO": {
+   "LA": {
     "tipo": "texto",
-    "texto": "METAL FORTE"
+    "texto": "VEM DA OVELHA"
    },
-   "AVO": {
+   "SI": {
     "tipo": "texto",
-    "texto": "MÃE DA MÃE"
+    "texto": "NOTA DEPOIS DO LÁ"
    },
-   "CAO": {
+   "AMA": {
     "tipo": "texto",
-    "texto": "O MESMO QUE CACHORRO"
+    "texto": "SENTE AMOR"
    },
-   "CEM": {
+   "CAL": {
     "tipo": "texto",
-    "texto": "DEZ VEZES DEZ"
+    "texto": "PÓ BRANCO"
    },
    "COR": {
     "tipo": "texto",
-    "texto": "AZUL É UMA ___"
+    "texto": "AZUL É UMA"
    },
-   "DOR": {
+   "DAR": {
     "tipo": "texto",
-    "texto": "AI! QUE ___!"
+    "texto": "O MESMO QUE DOAR"
    },
-   "IPE": {
+   "DIA": {
     "tipo": "texto",
-    "texto": "ÁRVORE: ___-ROXO"
+    "texto": "OPOSTO DE NOITE"
    },
-   "LAR": {
+   "ELE": {
     "tipo": "texto",
-    "texto": "ONDE A GENTE MORA"
+    "texto": "MASC. DE ELA"
    },
-   "MAO": {
+   "ERA": {
     "tipo": "texto",
-    "texto": "TEM CINCO DEDOS"
+    "texto": "___ UMA VEZ..."
    },
-   "MAU": {
+   "GAS": {
     "tipo": "texto",
-    "texto": "OPOSTO DE BOM"
+    "texto": "O FOGÃO QUEIMA"
    },
-   "RIO": {
+   "LEI": {
     "tipo": "texto",
-    "texto": "ÁGUA QUE CORRE"
+    "texto": "REGRA DO PAÍS"
    },
-   "RUA": {
+   "POR": {
     "tipo": "texto",
-    "texto": "ONDE PASSAM OS CARROS"
+    "texto": "BOTAR"
    },
-   "VAO": {
+   "SUA": {
     "tipo": "texto",
-    "texto": "ELES ___ À ESCOLA"
+    "texto": "FEM. DE SEU"
    },
-   "VIU": {
+   "VAI": {
     "tipo": "texto",
-    "texto": "ELE ___ O FILME"
+    "texto": "OPOSTO DE VEM"
    },
-   "ARCA": {
+   "CRER": {
     "tipo": "texto",
-    "texto": "BAÚ GRANDE"
+    "texto": "TER FÉ"
    },
-   "ARCO": {
+   "EGUA": {
     "tipo": "texto",
-    "texto": "___ E FLECHA"
+    "texto": "FÊMEA DO CAVALO"
    },
-   "AREA": {
+   "MESA": {
     "tipo": "texto",
-    "texto": "___ DE LAZER"
+    "texto": "TEM 4 PERNAS E NÃO ANDA"
    },
-   "GEMA": {
+   "PAPO": {
     "tipo": "texto",
-    "texto": "CENTRO DO OVO"
+    "texto": "BATE-___"
    },
-   "MAIS": {
+   "RARO": {
     "tipo": "texto",
-    "texto": "OPOSTO DE MENOS"
-   },
-   "PIOR": {
-    "tipo": "texto",
-    "texto": "OPOSTO DE MELHOR"
+    "texto": "OPOSTO DE COMUM"
    },
    "SACO": {
     "tipo": "texto",
-    "texto": "___ DE LIXO"
+    "texto": "___ DE DORMIR"
    },
-   "ARMAR": {
+   "IDEIA": {
     "tipo": "texto",
-    "texto": "___ A BARRACA"
+    "texto": "SURGE NA CABEÇA"
    },
-   "IMPAR": {
+   "VIRAR": {
     "tipo": "texto",
-    "texto": "O 3 É UM NÚMERO ___"
+    "texto": "GIRAR"
    },
-   "CARAMBA": {
+   "ADORAR": {
     "tipo": "texto",
-    "texto": "NOSSA! ___!"
+    "texto": "GOSTAR DEMAIS"
+   },
+   "ACADEMIA": {
+    "tipo": "texto",
+    "texto": "LUGAR DE MALHAR"
+   },
+   "PERERECA": {
+    "tipo": "texto",
+    "texto": "PARENTE DO SAPO"
+   },
+   "RECLAMAR": {
+    "tipo": "texto",
+    "texto": "FAZER QUEIXA"
    }
   }
  },
