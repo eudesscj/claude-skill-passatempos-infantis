@@ -36,9 +36,9 @@ O ambiente de execução precisa de **Python 3**, **git** e **Google Chrome ou C
 ## Como funciona
 
 1. O Claude escolhe o nível, os jogos e o tema.
-2. **Cruzadinha, etapa 1:** o gerador sorteia o desenho da grade e a preenche com palavras do dicionário, começando sempre pela palavra com menos opções. Ele testa centenas de grades e fica com a que tem mais palavras do nível pedido.
+2. **Cruzadinha, etapa 1:** o gerador pega um desenho de grade pronto (biblioteca `padroes.json`) e o preenche com palavras do dicionário, começando sempre pela palavra com menos opções. Ele testa centenas de grades em paralelo e para quando a melhor passa 30 segundos sem melhorar, em geral em menos de 1 minuto.
 3. **Cruzadinha, etapa 2:** o Claude escreve uma dica para cada palavra escolhida, com figura (o desenho é a resposta) ou texto curto.
-4. O Claude escreve um `entrada.json` com as dicas da cruzadinha e o conteúdo dos outros jogos. O gerador em Python (o código está dentro do `SKILL.md`) monta tudo e renderiza em HTML.
+4. O Claude escreve um `entrada.json` com as dicas da cruzadinha e o conteúdo dos outros jogos. O gerador em Python ([`skill/passatempos-infantis/scripts/`](skill/passatempos-infantis/scripts/), baixado pela skill a cada sessão) monta tudo e renderiza em HTML.
 5. O Chrome em modo headless converte o HTML em dois PDFs A4.
 6. O Claude confere o relatório, corrige o que for preciso e registra no histórico o que foi usado.
 
