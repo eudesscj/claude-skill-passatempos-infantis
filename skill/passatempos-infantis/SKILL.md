@@ -39,7 +39,7 @@ A cruzadinha é de **grade cheia**, como a do Coquetel: não tem casa vazia, as 
 | 4 Difícil | 6º ano (11–12) | 13 × 10 | 9 | 50 |
 | 5 Desafio | 7º ano+ (12+) | 13 × 10 | 10 | 50 |
 
-As palavras vêm do dicionário `palavras_cruzadinha.tsv`, documento do projeto: cerca de 4.650 palavras com nível de 1 a 5, tiradas do LexPorBR Infantil (licença CC BY-NC-SA 4.0) e revisadas à mão. O gerador prefere as palavras do nível pedido e usa as de até dois níveis acima só para fechar a grade. As de 2 letras vêm de uma lista fixa (EU, TU, NA, DO…) e de pares de vogais, no máximo dois por grade.
+As palavras vêm do dicionário `palavras_cruzadinha.tsv`, documento do projeto: cerca de 4.650 palavras com nível de 1 a 5, tiradas do LexPorBR Infantil (licença CC BY-NC-SA 4.0) e revisadas à mão. O gerador prefere as palavras do nível pedido e usa as de até dois níveis acima só para fechar a grade. As de 2 letras são de dois tipos: palavras de verdade que têm dica que ensina algo (AR, PÉ, PÓ, NÓ, FÉ, RÃ, PÁ, LÃ, UM, EU, TU, OI, IR e as notas DÓ, RÉ, MI, SI) e pares de letras com dica de vogais, consoantes ou sílaba, no máximo seis por grade. Interjeições (ORA, OBA, ALÔ) e palavras que não dá para definir (TÃO, ISSO, ESTE) ficam de fora.
 
 A montagem tem duas etapas: o gerador escolhe as palavras; você escreve uma dica para cada palavra escolhida; o gerador desenha a folha.
 
@@ -56,11 +56,18 @@ Tipos de dica de texto liberados por nível:
 - **N4:** tudo do N3, mais conhecimento escolar mais amplo (outras capitais, planetas, século, figuras geométricas).
 - **N5:** tudo do N4, mais sinônimo, definição, ciências e história do Brasil.
 
-Palavras de 2 letras: use dica de completar ("___ PRAIA", "CASA ___ VOVÓ", "NOTA: ___, RÉ, MI"). Par de vogais: "VOGAIS DE X", com uma palavra cujas vogais sejam exatamente essas, na ordem ("EA" → "VOGAIS DE PERA").
+Pares de letras: o relatório da etapa 1 sugere palavras-fonte para cada par. Escolha uma palavra fácil e confira a separação das sílabas.
+- Vogais: "VOGAIS DE SAPO" → AO.
+- Consoantes: "SAPO SEM VOGAIS" → SP.
+- Primeira sílaba: "1ª SÍLABA DE BOLA" → BO; "1ª SÍLABA DE ARCO" → AR.
+- Última sílaba: "FIM DE PATO" → TO.
+
+Completar (`___`) só vale quando a lacuna é parte de um nome, expressão fixa ou sequência que a criança conhece: "ÓCULOS DE ___", "BATE-___", "___ UMA VEZ...", "NOTA: ___, RÉ, MI". Frase solta, em que qualquer palavra caberia ("___ BOLA", "___ CHOVER", "___ VOU!"), não vale. Nas outras palavras, prefira dica que ensina: definição, oposto, feminino/masculino, família, conta ("3 + 4") ou adivinha ("TEM 4 PERNAS E NÃO ANDA").
 
 Regras das dicas:
 - A dica não pode conter a própria resposta nem outra resposta de 3 letras ou mais da mesma grade (por exemplo, não use "A ABELHA FAZ" se ABELHA também for resposta). Evite dicas ambíguas.
 - As respostas já saem sem acento. Na dica, use acento normal.
+- Na casa que divide duas dicas, prefira dicas de até três palavras curtas ("FEM. DE SEU", "GIRAR"). O texto encolhe para caber, mas fica pequeno.
 - Se uma palavra escolhida for imprópria ou difícil demais de explicar para a idade, acrescente-a ao arquivo de exclusão e monte a grade de novo.
 
 ## Caça-palavras: níveis
@@ -193,7 +200,7 @@ As palavras e os temas usados ficam na memória persistente, no arquivo `/areas/
    ```bash
    cd ~/passatempos && python3 cruzadinha.py montar --nivel 2 --excluir excluir.txt --saida grade.json
    ```
-   Leva cerca de 2,5 minutos (`--tempo` muda isso). O relatório mostra a grade e a lista de palavras, marcando as que vêm de nível acima e as que dividem a casa com outra dica. Se alguma palavra for imprópria ou difícil demais de explicar, acrescente-a ao `excluir.txt` e rode de novo.
+   Leva cerca de 2,5 minutos (`--tempo` muda isso). O relatório mostra a grade e a lista de palavras, marcando as que vêm de nível acima e as que dividem a casa com outra dica, e sugere palavras-fonte para os pares de letras. Se alguma palavra for imprópria ou difícil demais de explicar, acrescente-a ao `excluir.txt` e rode de novo.
 5. **Confira as figuras** que pretende usar antes de montar a entrada:
    ```bash
    ls ~/passatempos/fe/assets | grep -i -E 'penguin|owl|umbrella|droplet'
@@ -820,11 +827,12 @@ def normaliza(p):
 # nível -> (linhas, colunas, maior palavra)
 CZ_NIVEIS = {1: (9, 7, 6), 2: (12, 9, 8), 3: (12, 9, 9), 4: (13, 10, 9), 5: (13, 10, 10)}
 DENS = 0.22  # fração de casas de dica no miolo da grade
-DUAS_REAIS = set("AI AO AR AS CA DA DE DO EM EU FE HA IR JA LA MA ME MI NA NO OI OS OU PA PE PO RA RE SE SO TE TU UM UI VI VE".split())
-VOGAIS = "AEIOU"
-DUAS_ARTIF = {a + b for a in VOGAIS for b in VOGAIS if a != b}  # dica "VOGAIS DE X"
-EXCLUIR_SEMPRE = set("ODE ARA ATA TUA OVA SUMO APO URA UNI ABC ANA CAVO ROMA EGITO DUO ASPA USO ARRE".split())
-MAX_ARTIF = 2  # no máximo 2 pares de vogais por grade
+# palavras de 2 letras que têm dica de verdade (PÉ, RÃ, NÓ, notas musicais...)
+DUAS_REAIS = set("AR PE PO NO FE RA PA LA MI RE DO SI UM EU TU OI IR".split())
+DUAS_ARTIF = set()  # pares de letras com dica de vogais, consoantes ou sílaba (montado a partir do dicionário)
+EXCLUIR_SEMPRE = set("ODE ARA ATA TUA OVA SUMO APO URA UNI ABC ANA CAVO ROMA EGITO DUO ASPA USO ARRE ORA OBA UAU ALO EIA OPA "
+                     "POS TAO QUAO ENTAO ISTO ISSO ESTE ESSE AQUELE AQUILO POIS CADA TAL APE HEM".split())
+MAX_ARTIF = 6  # no máximo 6 pares de letras (vogais, consoantes, sílaba) por grade
 
 
 # ---------- montar a grade ----------
@@ -1055,7 +1063,36 @@ def analisar(g):
     return pal, [q for q in qs if not carga.get(q)]
 
 
+VG = set("AEIOU")
+GRUPOS = {"BR", "CR", "DR", "FR", "GR", "PR", "TR", "VR", "BL", "CL", "FL", "GL", "PL", "TL", "CH", "LH", "NH", "QU", "GU", "RR", "SS"}
+
+
+def fontes_pares(palavras):
+    """Para cada par de letras, palavras conhecidas que servem de dica: vogais, consoantes, 1ª ou última sílaba."""
+    f = {}
+    for w in palavras:
+        if not 3 <= len(w) <= 7:
+            continue
+        v = "".join(c for c in w if c in VG)
+        k = "".join(c for c in w if c not in VG)
+        if len(v) == 2:
+            f.setdefault(v, []).append(("VOGAIS DE", w))
+        if len(k) == 2 and "H" not in k and "Q" not in k:
+            f.setdefault(k, []).append(("SEM VOGAIS", w))
+        if len(w) >= 4:
+            a, b, c, d = w[0], w[1], w[2], w[3]
+            if a not in VG and b in VG and c not in VG and d in VG and a not in "QH":
+                f.setdefault(a + b, []).append(("1ª SÍLABA DE", w))  # BO-LA
+            if a in VG and b not in VG and c not in VG and d in VG and (b + c) not in GRUPOS:
+                f.setdefault(a + b, []).append(("1ª SÍLABA DE", w))  # AR-CO
+            x, y, z = w[-3], w[-2], w[-1]
+            if x in VG and y not in VG and z in VG and y not in "HQ":
+                f.setdefault(y + z, []).append(("FIM DE", w))  # SA-PO
+    return f
+
+
 def montar(a):
+    global DUAS_ARTIF
     R, C, max_len = CZ_NIVEIS[a.nivel]
     excluir = set(EXCLUIR_SEMPRE)
     if a.excluir and os.path.exists(a.excluir):
@@ -1066,6 +1103,8 @@ def montar(a):
         if len(partes) >= 2 and partes[0] not in excluir:
             niveis[partes[0]] = int(partes[1])
     pref = {w for w, nv in niveis.items() if nv <= a.nivel}
+    fontes = fontes_pares([w for w, nv in niveis.items() if nv <= min(a.nivel, 2)])  # do mais comum para o menos comum
+    DUAS_ARTIF = set(fontes) - DUAS_REAIS
     apoio = {w for w, nv in niveis.items() if nv <= a.nivel + 2} - pref
     todas = pref | apoio | DUAS_REAIS | DUAS_ARTIF
     idx, porlen = {}, {}
@@ -1092,7 +1131,7 @@ def montar(a):
         for p in pal:
             w = p["palavra"]
             if len(w) == 2:
-                nota -= 5 if w in DUAS_ARTIF else 3
+                nota -= 1.5 if w in DUAS_ARTIF else 1
             elif w in pref:
                 nota += len(w) + (2 if len(w) >= 4 else 0)
             else:
@@ -1109,7 +1148,8 @@ def montar(a):
     for p in sorted(pal, key=lambda p: (len(p["palavra"]), p["palavra"])):
         extra = "" if p["palavra"] in pref or len(p["palavra"]) == 2 else "  (apoio, nível acima)"
         duo = "  (divide a casa)" if sum(1 for o in pal if o["q"] == p["q"]) == 2 else ""
-        print(f"  {p['palavra']:<11} {'→' if p['dir'] == 'A' else '↓'}{extra}{duo}")
+        sug = "  dica: " + " | ".join(f"{t} {w}" for t, w in fontes[p["palavra"]][:4]) if p["palavra"] in DUAS_ARTIF else ""
+        print(f"  {p['palavra']:<11} {'→' if p['dir'] == 'A' else '↓'}{extra}{duo}{sug}")
 
 
 # ---------- desenhar ----------
@@ -1160,8 +1200,21 @@ def cruzadinha_html(cfg, assets):
             sz = min(cm * 0.7, alt)
             return f'<img src="{uri(d["figura"])}" style="width:{sz:.2f}mm;height:{sz:.2f}mm">'
         t = d["texto"]
-        lw = max(len(x) for x in t.replace("___", "XX").split())
-        fs = max(FONTE_MIN, min(cm * (0.15 if meia else 0.17), (cm - 3.2) / (lw * LARG)))
+        pals = t.replace("___", "XX").split()
+        larg, altt = cm - 3.2, (cm / 2 - 1.8) if meia else (cm - 3.0)
+        fs = 2.0
+        for x in range(int(cm * (15 if meia else 17)), 199, -1):  # maior fonte (em centésimos de mm) em que o texto cabe
+            f = x / 100
+            linhas, atual = 1, 0.0
+            for w in pals:
+                lw = (len(w) + (1 if atual else 0)) * LARG * f
+                if atual and atual + lw > larg:
+                    linhas, atual = linhas + 1, len(w) * LARG * f
+                else:
+                    atual += lw
+            if max(len(w) for w in pals) * LARG * f <= larg and linhas * f * 1.08 <= altt:
+                fs = f
+                break
         return f'<div class="tx" style="font-size:{fs:.2f}mm">{t.replace("___", chr(60) + "span class=lac></span>")}</div>'
 
     def seta(p):
